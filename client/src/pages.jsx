@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { api } from "./api";
 import Typed from "./Typed";
+import ImagePicker from "./ImagePicker";
+import Celebrate from "./Celebrate";
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -116,7 +118,7 @@ export function Write() {
       <h2>{id ? "Edit post" : "New post"}</h2>
       <input placeholder="Title" required {...bind("title")} />
       <input placeholder="Category" {...bind("category")} />
-      <input placeholder="Image link (optional)" type="url" {...bind("image")} />
+      <ImagePicker value={form.image} onChange={(v) => setForm({ ...form, image: v })} />
       {form.image && <img key={form.image} src={form.image} alt="Preview" className="fade" />}
       <textarea placeholder="Your story" rows={10} required {...bind("content")} />
       <ErrorText text={error} />
@@ -154,6 +156,7 @@ export function PostPage({ user }) {
   return (
     <article>
       {state?.saved && <p className="toast" role="status">✓ Post saved</p>}
+      {state?.saved && <Celebrate />}
       {post.image && <img src={post.image} alt="" />}
       <small>{post.category}</small>
       <h1>{post.title}</h1>

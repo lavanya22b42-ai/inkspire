@@ -4,6 +4,9 @@ import { MotionConfig } from "framer-motion";
 import App from "./App";
 import "./style.css";
 import "./night.css";
+import "./cards.css";
+import "./featured.css";
+import "./hero.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter><MotionConfig reducedMotion="user"><App /></MotionConfig></BrowserRouter>

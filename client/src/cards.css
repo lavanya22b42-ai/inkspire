@@ -1,0 +1,87 @@
+/* Polaroid story cards: import AFTER night.css */
+.grid { gap: 34px; padding: 18px 6px; }
+.card { position: relative; background: #fffbea; color: #14182e; border: 0; border-radius: 6px; padding: 12px 12px 18px; rotate: -2deg; box-shadow: 0 14px 30px #0009; transition: rotate .3s, transform .3s, box-shadow .3s; }
+.grid > :nth-child(even) .card { rotate: 2deg; }
+.card:hover, .grid > :nth-child(even) .card:hover { rotate: 0deg; transform: translateY(-12px) scale(1.04); box-shadow: 0 0 40px #facc15aa; }
+
+/* washi tape */
+.card::after { content: ""; position: absolute; top: -12px; left: 34%; width: 32%; height: 26px; rotate: -4deg; background: repeating-linear-gradient(45deg, #facc15dd 0 8px, #fde68add 8px 16px); }
+
+/* cover for stories without a photo */
+.card:not(:has(.img))::before { content: "✒️"; display: grid; place-items: center; height: 170px; margin-bottom: 8px; border-radius: 4px; font-size: 60px; background: linear-gradient(135deg, #facc15, #f97316, #8b5cf6) 0 0 / 250% 250%; animation: cover 6s ease-in-out infinite alternate; }
+.grid > :nth-child(even) .card:not(:has(.img))::before { content: "📖"; }
+@keyframes cover { to { background-position: 100% 100%; } }
+
+.card small { display: inline-block; margin-top: 8px; padding: 2px 12px; border-radius: 20px; background: #14182e; color: #facc15; text-transform: capitalize; }
+.card h3 { margin: 8px 0 0; font-family: Georgia, serif; font-size: 1.4rem; }
+.card span { display: block; border-top: 2px dashed #d6b84c; padding-top: 8px; font-style: italic; }
+.featured { border: 2px dashed #facc15; border-radius: 4px 30px 4px 30px; }
+
+input[type="file"] { margin-top: 6px; border: 2px dashed #facc15; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .card::before { animation: none !important; } }
+/* Yellow theme: import LAST, after featured.css */
+:root { color-scheme: light; }
+body { background: #ffe566; color: #231a00; }
+nav, nav .menu { background: #ffd60af2; box-shadow: 0 4px 20px #92400e40; }
+.logo { color: #231a00; text-shadow: 2px 2px 0 #fff; }
+.link:hover, .link.active { border-color: #231a00; }
+
+.bg { background: radial-gradient(#92400e40 1.5px, transparent 2px) 0 0 / 40px 40px; }
+.blob { background: #fff7c2; opacity: .75; }
+.b3 { background: #fb923c; opacity: .4; }
+.bg path { stroke: #b45309; filter: none; opacity: .5; }
+.bg span { filter: drop-shadow(0 3px 4px #92400e66); }
+.glow { background: radial-gradient(#ffffffaa, transparent 70%); }
+.caret { border-color: #231a00; }
+.mark { background-image: linear-gradient(#fff, #fff); }
+body::before, body::after { background: linear-gradient(90deg, #fff, transparent); height: 4px; }
+
+button, .btn { background: linear-gradient(110deg, #231a00 35%, #6b4e00 50%, #231a00 65%) 0 0 / 250% 100%; color: #ffe566; }
+input, textarea { background: #fffdf0; color: #231a00; border-color: #d4a017; }
+input:focus, textarea:focus { border-color: #231a00; box-shadow: 0 0 0 4px #f59e0b66; }
+
+.box { background: linear-gradient(#fffbe6, #fffbe6) padding-box, conic-gradient(from var(--a), #231a00, #ffd60a 25%, #f97316 50%, #ffd60a 75%, #231a00) border-box; box-shadow: 0 20px 50px #92400e40; }
+.box h2 { color: #231a00; }
+
+article { background: #fffbe6; border-top-color: #f59e0b; box-shadow: 0 20px 50px #92400e40; }
+article h1 { background-image: linear-gradient(90deg, #231a00, #d97706, #92400e, #231a00); }
+.comment { background: #fff1a8; border-left-color: #231a00; }
+
+.card:hover { box-shadow: 0 20px 40px #92400e66; }
+.card::after { background: repeating-linear-gradient(45deg, #231a00cc 0 8px, #444000cc 8px 16px); }
+.featured { box-shadow: 0 24px 50px #92400e66; }
+.featured:hover { box-shadow: 0 30px 60px #92400e80; }
+.featured::after { background: linear-gradient(315deg, #ffe566 50%, #e9d8a6 50%); }
+
+.ribbon { background: #231a00; color: #ffd60a; box-shadow: none; }
+.toast { background: #231a00; color: #ffe566; }
+.error { color: #b91c1c; }
+footer { background: #231a00; color: #fff7c2; border-top-color: #f59e0b; }
+
+/* paper plane stays visible on yellow */
+.pub svg { filter: drop-shadow(0 4px 6px #92400e80); }
+.pub .trail { stroke: #231a00; }
+.pub g:not(.seal) path { fill: #231a00; }
+
+/* keep faces visible: tape above the photo, crop from the top */
+.card { padding-top: 26px; }
+.card .img img { height: 220px; object-position: 50% 15%; }
+
+/* yellow cards instead of white */
+.card, .grid > :nth-child(even) .card { background: linear-gradient(160deg, #ffe14d, #ffc300); color: #231a00; border: 3px solid #231a00; }
+.card small { background: #231a00; color: #ffe14d; }
+.card span { border-top-color: #231a00; }
+
+/* hanging swing + polaroid photo developing + gold shine */
+.card { transform-origin: 50% 0; animation: hang 3.6s ease-in-out infinite alternate; }
+.grid > :nth-child(even) .card { animation-delay: -1.8s; }
+.grid > :nth-child(3n) .card { animation-duration: 4.4s; }
+@keyframes hang { from { rotate: -3deg; } to { rotate: 3deg; } }
+.card:hover, .grid > :nth-child(even) .card:hover { animation: none; }
+.card .img img { animation: develop 3.5s ease-out backwards; }
+@keyframes develop { from { filter: brightness(2.2) sepia(1) blur(8px); } 50% { filter: brightness(1.3) sepia(.8) blur(2px); } }
+.card:hover { background: linear-gradient(110deg, #0000 35%, #fff9 50%, #0000 65%) 0 0 / 250% 100%, linear-gradient(160deg, #ffe14d, #ffc300); animation: goldshine 1s ease-out; }
+.grid > :nth-child(even) .card:hover { animation: goldshine 1s ease-out; }
+@keyframes goldshine { from { background-position: 150% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .card, .card .img img { animation: none !important; } }

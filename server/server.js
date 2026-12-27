@@ -1,3 +1,6 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import { existsSync } from "fs";
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
@@ -102,4 +105,9 @@ app.use((err, req, res, next) => {
 });
 
 await mongoose.connect(MONGO_URI);
+const clientDist = path.join(path.dirname(fileURLToPath(import.meta.url)), "../client/dist");
+if (existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^(?!\/api).*/, (req, res) => res.sendFile(path.join(clientDist, "index.html")));
+}
 app.listen(PORT, () => console.log(`API on http://localhost:${PORT}`));

@@ -1,0 +1,23 @@
+/* Notepad hero: import LAST, after yellow.css */
+header { position: relative; margin: 30px 0 44px; padding: 56px 24px 34px 60px; color: #231a00; border-radius: 10px; rotate: -.7deg;
+  background:
+    linear-gradient(90deg, #0000 40px, #ef4444 40px 43px, #0000 43px),
+    repeating-linear-gradient(#0000 0 31px, #b4530933 31px 32px),
+    #ffe45c;
+  box-shadow: 8px 8px 0 #b45309, 0 24px 50px #0006; }
+
+/* spiral rings */
+header::before { content: ""; position: absolute; top: -18px; left: 24px; right: 24px; height: 40px; background: radial-gradient(ellipse 6px 18px at 50% 50%, #0000 45%, #3f3f46 50% 75%, #0000 80%) 0 0 / 40px 100% repeat-x; }
+
+/* writing hand */
+header::after { content: "✍️"; position: absolute; right: 22px; top: 40px; font-size: clamp(40px, 8vw, 80px); animation: scribble 2.4s ease-in-out infinite; }
+@keyframes scribble { 25% { translate: -22px 6px; rotate: -10deg; } 50% { translate: -8px -4px; } 75% { translate: -30px 4px; rotate: 8deg; } }
+
+header h1 { margin: 0 0 8px; padding-right: 80px; font-family: "Segoe Print", "Comic Sans MS", cursive; color: #231a00; }
+header p { font-style: italic; }
+header .mark { background-image: linear-gradient(#f97316, #f97316); }
+header .caret { border-color: #231a00; }
+header input { background: #fffdf0; color: #231a00; border: 3px solid #231a00; border-radius: 40px; padding: 14px 22px; box-shadow: 4px 4px 0 #231a00; }
+header input::placeholder { color: #6b5a1e; }
+
+@media (prefers-reduced-motion: reduce) { header::after { animation: none !important; } }
