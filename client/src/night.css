@@ -1,0 +1,61 @@
+/* Inkspire night theme: import AFTER style.css */
+:root { color-scheme: dark; }
+body { background: #0a0f24; color: #eef1ff; }
+
+nav, nav .menu { background: #0d1430ee; box-shadow: 0 2px 24px #facc1540; }
+.logo { color: #facc15; text-shadow: 0 0 16px #facc15aa; }
+
+.bg { background: radial-gradient(#ffffff40 1px, transparent 2px) 0 0 / 46px 46px; animation: stars 40s linear infinite; }
+@keyframes stars { to { background-position: 460px 920px; } }
+.blob { background: #facc15; opacity: .16; filter: blur(50px); }
+.b3 { background: #8b5cf6; opacity: .35; }
+.bg path { stroke: #facc15; opacity: .8; filter: drop-shadow(0 0 8px #facc15); }
+.bg span { font-size: 34px; filter: drop-shadow(0 0 10px #facc15); animation-duration: 13s; }
+.glow { background: radial-gradient(#facc1555, transparent 70%); }
+.caret { border-color: #facc15; }
+
+/* shooting stars */
+body::before, body::after { content: ""; position: fixed; top: -10px; left: 70%; width: 160px; height: 2px; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #facc15, transparent); rotate: -35deg; opacity: 0; animation: shoot 6s ease-in infinite; }
+body::after { left: 100%; top: 30%; animation-delay: 3s; }
+@keyframes shoot { 0% { translate: 0 0; opacity: 1; } 22%, 100% { translate: -70vw 49vw; opacity: 0; } }
+
+/* login, register, write: spinning light border */
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.box { border: 3px solid transparent; border-radius: 22px; margin-top: 24px;
+  background: linear-gradient(#111937, #111937) padding-box, conic-gradient(from var(--a), #facc15, #111937 25%, #8b5cf6 50%, #111937 75%, #facc15) border-box;
+  box-shadow: 0 0 50px #facc1533; animation: spinlight 4s linear infinite, flip .8s backwards; }
+@keyframes spinlight { to { --a: 360deg; } }
+@keyframes flip { from { opacity: 0; transform: perspective(900px) rotateX(-35deg) translateY(50px); } }
+.box h2 { text-align: center; color: #facc15; margin: 0; }
+.box h2::before { content: "✒️"; display: block; font-size: 52px; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-12deg); } }
+.box > * { animation: slidein .5s backwards; }
+.box > :nth-child(2) { animation-delay: .15s; }
+.box > :nth-child(3) { animation-delay: .25s; }
+.box > :nth-child(4) { animation-delay: .35s; }
+.box > :nth-child(n+5) { animation-delay: .45s; }
+.box > h2::before { animation: bob 2s ease-in-out infinite; }
+@keyframes slidein { from { opacity: 0; transform: translateX(-30px); } }
+
+input, textarea { background: #0a0f24; color: #fff; border-color: #35407a; }
+input:focus, textarea:focus { box-shadow: 0 0 18px #facc1588; }
+
+button, .btn { background: linear-gradient(110deg, #facc15 35%, #fff7b0 50%, #facc15 65%) 0 0 / 250% 100%; color: #0a0f24; animation: shine 2.5s linear infinite; }
+@keyframes shine { to { background-position: -250% 0; } }
+
+/* post page */
+article { background: #111937dd; border-radius: 22px; padding: 28px; border-top: 6px solid #facc15; box-shadow: 0 20px 60px #0008; }
+article h1 { background: linear-gradient(90deg, #facc15, #fff, #c4b5fd, #facc15) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite, slidein .7s backwards; }
+.comment { background: #1a2450; border: 0; border-left: 4px solid #facc15; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+
+/* home */
+.card { background: #111937; border-color: #2a3566; }
+.card:hover { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 0 34px #facc1566; }
+.featured { background: linear-gradient(120deg, #1a2450, #3b2a6e); }
+.ribbon { color: #0a0f24; box-shadow: 0 0 30px #facc1599; }
+footer { background: #070b1b; border-top: 3px solid #facc15; }
+.error { color: #fca5a5; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .box h2::before { animation: none !important; }
+}
