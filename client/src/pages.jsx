@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { api } from "./api";
+import Typed from "./Typed";
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -27,15 +28,32 @@ export function Home() {
   const [q, setQ] = useState("");
   const [error, setError] = useState("");
   useEffect(() => { api("/posts").then(setPosts).catch((e) => setError(e.message)); }, []);
+  const counts = {};
+  posts?.forEach((p) => { const c = (p.category || "General").toLowerCase(); counts[c] = (counts[c] || 0) + 1; });
   const shown = posts?.filter((p) => `${p.title} ${p.category}`.toLowerCase().includes(q.toLowerCase()));
 
   return <>
     <motion.header {...rise()}>
-      <h1>Write what <span className="mark">inspires</span> you</h1>
+      <h1>Write what <Typed /> you</h1>
       <p>Share your stories and join the conversation.</p>
       <input placeholder="Search by title or category" value={q} onChange={(e) => setQ(e.target.value)} />
     </motion.header>
+    <div className="ribbon" aria-hidden="true"><div>{"✦ Write ✦ Share ✦ Comment ✦ Inspire ".repeat(8)}</div></div>
     <ErrorText text={error} />
+    {posts?.length > 0 && <motion.section {...rise()}>
+      <h2>Browse by category</h2>
+      <div className="chips">
+        <button onClick={() => setQ("")}>All ({posts.length})</button>
+        {Object.entries(counts).map(([c, n]) => <button key={c} onClick={() => setQ(c)}>{c} ({n})</button>)}
+      </div>
+      <h2>Featured</h2>
+      <Link to={`/posts/${posts[0]._id}`} className="featured">
+        <small>{posts[0].category}</small>
+        <h3>{posts[0].title}</h3>
+        <p>{posts[0].content.slice(0, 160)}</p>
+      </Link>
+      <h2>All posts</h2>
+    </motion.section>}
     {!posts && !error && <p>Loading posts</p>}
     {shown?.length === 0 && <p>No posts found. Log in and write one.</p>}
     <div className="grid">
@@ -113,6 +131,7 @@ export function PostPage({ user }) {
   const { error, busy, run } = useSubmit();
   const [data, setData] = useState(null);
   const [text, setText] = useState("");
+  const { state } = useLocation();
   useEffect(() => { run(async () => setData(await api(`/posts/${id}`))); }, [id]);
   if (!data) return error ? <ErrorText text={error} /> : <p>Loading</p>;
   const { post, comments } = data;
@@ -134,6 +153,7 @@ export function PostPage({ user }) {
 
   return (
     <article>
+      {state?.saved && <p className="toast" role="status">✓ Post saved</p>}
       {post.image && <img src={post.image} alt="" />}
       <small>{post.category}</small>
       <h1>{post.title}</h1>

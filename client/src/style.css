@@ -33,3 +33,44 @@ article { max-width: 720px; margin: auto; overflow-wrap: anywhere; }
 .fade { animation: fade .4s backwards; }
 @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ink background */
+body { overflow-x: hidden; }
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(#facc1566 1.5px, transparent 2px) 0 0 / 28px 28px; }
+.blob { position: absolute; width: 42vmax; height: 42vmax; background: #fde047; opacity: .35; filter: blur(30px); animation: morph 14s ease-in-out infinite alternate; }
+.b1 { top: -15vmax; right: -10vmax; } .b2 { bottom: -20vmax; left: -15vmax; animation-delay: -5s; }
+.b3 { top: 40%; left: 62%; width: 18vmax; height: 18vmax; animation-delay: -9s; }
+@keyframes morph { from { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  to { border-radius: 30% 70% 70% 30% / 30% 60% 40% 70%; transform: translate(6vw, 5vh) rotate(60deg) scale(1.15); } }
+.bg svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #eab308; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.bg path { stroke-dasharray: 1; animation: ink 9s ease-in-out infinite; }
+.bg path + path { animation-delay: -4.5s; }
+@keyframes ink { from { stroke-dashoffset: 1; } 50%, 70% { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+.bg span { position: absolute; bottom: -40px; font-size: 26px; opacity: 0; animation: up 21s linear infinite; }
+@keyframes up { 10%, 85% { opacity: .7; } to { transform: translateY(-110vh) rotate(360deg); } }
+.glow { position: absolute; left: -160px; top: -160px; width: 320px; height: 320px; background: radial-gradient(#facc1580, transparent 70%); transition: transform .25s ease-out; }
+.caret { border-right: 3px solid #101a33; }
+.ribbon { overflow: hidden; white-space: nowrap; background: #facc15; font-weight: 700; padding: 10px 0; margin: 0 -8px 32px; transform: rotate(-1.5deg); }
+.ribbon div { display: inline-block; animation: slide 30s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.card:hover { border-color: #facc15; }
+
+/* menu, sections, effects */
+.burger { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips button { text-transform: capitalize; }
+.featured { display: block; padding: 24px; border-radius: 16px; background: #101a33; color: #fff; border-left: 8px solid #facc15; transition: transform .3s; }
+.featured:hover { transform: translateY(-4px); }
+.featured small { color: #facc15; }
+footer { margin-top: 48px; padding: 28px 5%; text-align: center; background: #101a33; color: #fff; }
+footer b { color: #facc15; font-size: 1.3rem; }
+button:disabled::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.toast { padding: 12px; border-radius: 8px; background: #facc15; font-weight: 700; animation: pop .5s backwards; }
+@keyframes pop { from { opacity: 0; transform: scale(.8); } 70% { transform: scale(1.04); } }
+@media (max-width: 640px) {
+  .burger { display: inline-block; }
+  nav .menu { position: absolute; top: 100%; right: 0; flex-direction: column; padding: 20px 32px; background: #fff; box-shadow: 0 10px 24px #0002; transform: translateX(100%); visibility: hidden; transition: transform .3s, visibility .3s; }
+  nav .menu.open { transform: none; visibility: visible; }
+}
