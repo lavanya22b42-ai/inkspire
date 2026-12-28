@@ -1,14 +1,45 @@
 /* Same look, lighter to draw: import LAST */
 
 /* soft blobs without the costly blur filter */
-.blob { filter: none !important; animation: drift 14s ease-in-out infinite alternate !important; border-radius: 50%; will-change: transform;
-  -webkit-mask-image: radial-gradient(closest-side, #000 30%, #0000); mask-image: radial-gradient(closest-side, #000 30%, #0000); }
-.b2 { animation-delay: -5s !important; }
-.b3 { animation-delay: -9s !important; }
-@keyframes drift { to { transform: translate(6vw, 5vh) scale(1.15); } }
+.blob {
+  filter: none !important;
+  animation: drift 14s ease-in-out infinite alternate !important;
+  border-radius: 50%;
+  will-change: transform;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, #0000);
+  mask-image: radial-gradient(closest-side, #000 30%, #0000);
+}
+
+.b2 {
+  animation-delay: -5s !important;
+}
+
+.b3 {
+  animation-delay: -9s !important;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vw, 5vh) scale(1.15);
+  }
+}
 
 /* redraw the star background less often */
-.bg { animation-timing-function: steps(400) !important; }
+.bg {
+  animation-timing-function: steps(400) !important;
+}
 
 /* glow filter on moving lines is expensive */
-.bg path { filter: none !important; }
+.bg path {
+  filter: none !important;
+}
+
+/* scroll lag fix */
+.bg path,
+.bg span {
+  animation: none !important;
+}
+
+.bg span {
+  display: none !important;
+}
