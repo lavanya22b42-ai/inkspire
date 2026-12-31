@@ -1,0 +1,12 @@
+/* Phones and tablets only: import LAST */
+@media (hover: none), (max-width: 768px) {
+  /* stop effects that repaint while scrolling */
+  .blob, .glow, .bg span, .bg svg, body::before, body::after { display: none !important; }
+  .bg, .card, .card .img img, .box, button, .btn, article h1,
+  .featured.featured::before { animation: none !important; }
+  nav { backdrop-filter: none !important; }
+  .card, article, .box, .featured { box-shadow: 0 4px 10px #0003 !important; }
+  /* skip drawing cards that are off screen */
+  .card { content-visibility: visible; }
+  .grid > * { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+}

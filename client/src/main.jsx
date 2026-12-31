@@ -8,6 +8,7 @@ import "./cards.css";
 import "./featured.css";
 import "./hero.css";
 import "./smooth.css";
+import "./mobile.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter><MotionConfig reducedMotion="user"><App /></MotionConfig></BrowserRouter>
